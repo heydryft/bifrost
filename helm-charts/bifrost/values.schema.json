@@ -898,6 +898,11 @@
               "description": "Enterprise only. When true, removing a user's last access profile never deletes their virtual keys; they are kept as ordinary keys. Deleting the user still deletes their keys. Maps to client.skip_access_profile_user_virtual_key_deletion.",
               "default": false
             },
+            "accessProfileHierarchyMode": {
+              "type": "string",
+              "enum": ["additive", "restrictive"],
+              "description": "Enterprise only. How team, business unit and customer access profiles combine with a user's own access. 'additive' (default) lets each of them add to it; 'restrictive' makes each level holding an active profile cap it instead, and ignores the x-bf-customer-id / x-bf-customer-name scope headers. Maps to client.access_profile_hierarchy_mode."
+            },
             "mcpDisableAutoToolInject": {
               "type": "boolean",
               "description": "DEPRECATED: When true, MCP tools are not automatically injected into requests. Use bifrost.mcp.toolManagerConfig.disableAutoToolInject.",
